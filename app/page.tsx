@@ -2,14 +2,7 @@
 
 import { ReactNode, useState } from "react";
 
-type Agent = {
-  id: string;
-  emoji: string;
-  name: string;
-  description: string;
-};
-
-const agents: Agent[] = [
+const agents = [
   {
     id: "qa",
     emoji: "🧪",
@@ -20,19 +13,19 @@ const agents: Agent[] = [
     id: "developer",
     emoji: "👨‍💻",
     name: "Developer",
-    description: "API, data, integration and technical risks",
+    description: "Technical flows, API, data and integration risks",
   },
   {
     id: "automation",
     emoji: "🤖",
     name: "Automation",
-    description: "Automation feasibility and Playwright coverage",
+    description: "Automation feasibility and Playwright scenarios",
   },
   {
     id: "security",
     emoji: "🔐",
     name: "Security",
-    description: "Permissions, authorization and security scenarios",
+    description: "Authorization, permissions and security risks",
   },
   {
     id: "product",
@@ -44,7 +37,7 @@ const agents: Agent[] = [
     id: "performance",
     emoji: "⚡",
     name: "Performance",
-    description: "Concurrency, scale and performance risks",
+    description: "Scale, concurrency and performance scenarios",
   },
 ];
 
@@ -52,7 +45,7 @@ const knowledgeItems = [
   {
     emoji: "📐",
     title: "Business Rules",
-    description: "Product rules and expected behaviour",
+    description: "Rules and product behaviour relevant to this feature",
   },
   {
     emoji: "🐞",
@@ -62,7 +55,7 @@ const knowledgeItems = [
   {
     emoji: "📋",
     title: "Approved Test Cases",
-    description: "Existing QA coverage approved by your team",
+    description: "Existing QA coverage approved by the team",
   },
   {
     emoji: "🔄",
@@ -72,12 +65,40 @@ const knowledgeItems = [
   {
     emoji: "🖼️",
     title: "Visual Knowledge",
-    description: "Product screenshots and UI behaviour",
+    description: "Screenshots and UI behaviour from the product",
   },
   {
     emoji: "👥",
     title: "Roles & Permissions",
-    description: "Access and role-specific behaviour",
+    description: "Access levels and user-specific behaviour",
+  },
+];
+
+const workflowSteps = [
+  {
+    number: "01",
+    title: "Context",
+    description: "Feature information",
+  },
+  {
+    number: "02",
+    title: "References",
+    description: "Supporting evidence",
+  },
+  {
+    number: "03",
+    title: "Knowledge",
+    description: "Product intelligence",
+  },
+  {
+    number: "04",
+    title: "AI Team",
+    description: "Choose reviewers",
+  },
+  {
+    number: "05",
+    title: "Generate",
+    description: "Build test suite",
   },
 ];
 
@@ -85,42 +106,32 @@ export default function CreateTestSuitePage() {
   const [featureName, setFeatureName] = useState("");
   const [moduleName, setModuleName] = useState("");
   const [context, setContext] = useState("");
-  const [transcript, setTranscript] = useState("");
 
+  const [analyzed, setAnalyzed] = useState(false);
   const [selectedAgents, setSelectedAgents] = useState<string[]>([
     "qa",
     "developer",
     "automation",
   ]);
 
-  const [analyzed, setAnalyzed] = useState(false);
   const [strategy, setStrategy] = useState<"single" | "multi">("multi");
+
+  const [transcript, setTranscript] = useState("");
 
   const toggleAgent = (id: string) => {
     setSelectedAgents((current) =>
       current.includes(id)
-        ? current.filter((item) => item !== id)
+        ? current.filter((agent) => agent !== id)
         : [...current, id]
     );
   };
 
   const analyzeContext = () => {
     setAnalyzed(true);
-
-    setTimeout(() => {
-      document
-        .getElementById("ai-understanding")
-        ?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-    }, 100);
   };
 
-  const generateTestSuite = () => {
-    alert(
-      `🚀 Starting AI review pipeline with ${selectedAgents.length} agents`
-    );
+  const generateSuite = () => {
+    alert("🚀 AI Review Pipeline coming next!");
   };
 
   return (
@@ -131,165 +142,146 @@ export default function CreateTestSuitePage() {
 
       <aside className="qa-sidebar">
         <div className="brand">
-          <div className="brand-logo">
-            ✦
-          </div>
+          <div className="brand-mark">✦</div>
 
           <div>
-            <div className="brand-title">
-              AI QA Hub
-            </div>
-
-            <div className="brand-subtitle">
-              Quality Engineering
-            </div>
+            <div className="brand-name">AI QA HUB</div>
+            <div className="brand-subtitle">Quality Engineering</div>
           </div>
         </div>
 
-        <nav className="sidebar-nav">
-          <SidebarGroup title="WORKSPACE">
-            <SidebarItem emoji="⌂" label="Dashboard" />
-            <SidebarItem
-              emoji="✦"
-              label="Create Test Suite"
-              active
-            />
-            <SidebarItem emoji="▤" label="Test Suites" />
-            <SidebarItem emoji="◷" label="Test History" />
-          </SidebarGroup>
+        <div className="sidebar-section">
+          <div className="sidebar-label">WORKSPACE</div>
 
-          <SidebarGroup title="PRODUCT INTELLIGENCE">
-            <SidebarItem emoji="🧠" label="Product Knowledge" />
-            <SidebarItem emoji="📐" label="Business Rules" />
-            <SidebarItem emoji="🐞" label="Historical Bugs" />
-            <SidebarItem emoji="🖼️" label="Screenshots" />
-          </SidebarGroup>
+          <SidebarItem emoji="⌂" label="Dashboard" />
+          <SidebarItem
+            emoji="✦"
+            label="Create Test Suite"
+            active
+          />
+          <SidebarItem emoji="▤" label="Test Suites" />
+          <SidebarItem emoji="◷" label="Test History" />
+        </div>
 
-          <SidebarGroup title="AI ENGINE">
-            <SidebarItem emoji="🤖" label="Agent Library" />
-            <SidebarItem emoji="⚙️" label="AI Configuration" />
-          </SidebarGroup>
+        <div className="sidebar-section">
+          <div className="sidebar-label">PRODUCT INTELLIGENCE</div>
 
-          <SidebarGroup title="SYSTEM">
-            <SidebarItem emoji="⚙" label="Settings" />
-          </SidebarGroup>
-        </nav>
+          <SidebarItem emoji="🧠" label="Product Knowledge" />
+          <SidebarItem emoji="📐" label="Business Rules" />
+          <SidebarItem emoji="🐞" label="Historical Bugs" />
+          <SidebarItem emoji="🖼️" label="Screenshots" />
+        </div>
 
-        <div className="sidebar-bottom">
-          <div className="engine-card">
-            <div className="engine-indicator" />
+        <div className="sidebar-section">
+          <div className="sidebar-label">AI ENGINE</div>
 
-            <div>
-              <div className="engine-title">
-                AI Engine Ready
-              </div>
+          <SidebarItem emoji="🤖" label="Agent Library" />
+          <SidebarItem emoji="⚙️" label="AI Configuration" />
+        </div>
 
-              <div className="engine-version">
-                Version 0.1.0
-              </div>
-            </div>
+        <div className="sidebar-section sidebar-bottom">
+          <div className="sidebar-label">SYSTEM</div>
+          <SidebarItem emoji="⚙" label="Settings" />
+        </div>
+
+        <div className="sidebar-footer">
+          <div className="engine-status">
+            <span className="status-dot" />
+            <span>AI Engine Ready</span>
+          </div>
+
+          <div className="version">
+            Prototype v0.1
           </div>
         </div>
       </aside>
 
       {/* =====================================================
-          MAIN CONTENT
+          MAIN
       ===================================================== */}
 
-     <main className="qa-main">
-  {/* HEADER */}
+      <main className="qa-main">
+        {/* Header */}
 
-  <header className="page-header">
-    <div>
-      <div className="breadcrumb">
-        Test Engineering
-        <span>/</span>
-        Create Test Suite
-      </div>
-
-      <h1>Create Test Suite</h1>
-
-      <p>
-        Give AI the feature context, product evidence and
-        knowledge. Let your AI QA team build the coverage.
-      </p>
+        <header className="page-header">
+  <div>
+    <div className="breadcrumb">
+      Test Engineering <span>/</span> Create Test Suite
     </div>
 
-    <div className="header-actions">
-      {/* AI ENGINE STATUS */}
+    <h1>Create Test Suite</h1>
 
-      <div className="engine-ready">
-        <span />
-        AI Engine Ready
+    <p>
+      Give AI the feature context, product evidence and knowledge.
+      Let your AI QA team build the coverage.
+    </p>
+  </div>
+
+  <div className="header-actions">
+
+    {/* AI ENGINE STATUS */}
+    <div className="header-badge">
+      <span className="status-dot" />
+      AI Engine Ready
+    </div>
+
+    {/* USER PROFILE */}
+    <button className="profile-button">
+      <div className="profile-avatar">
+        KJ
       </div>
 
-      {/* USER PROFILE */}
-
-      <button className="profile-button">
-        <div className="profile-avatar">
-          KJ
+      <div className="profile-info">
+        <div className="profile-name">
+          Kratika Jadon
         </div>
 
-        <div className="profile-info">
-          <div className="profile-name">
-            Kratika Jadon
-          </div>
-
-          <div className="profile-role">
-            QA Engineer
-          </div>
+        <div className="profile-role">
+          QA Engineer
         </div>
+      </div>
 
-        <span className="profile-chevron">
-          ▾
-        </span>
-      </button>
-    </div>
-  </header>
+      <span className="profile-chevron">
+        ▾
+      </span>
+    </button>
+
+  </div>
+</header>
+       
 
         {/* =====================================================
             PROGRESS
         ===================================================== */}
 
-        <div className="progress-card">
-          <ProgressStep
-            number="01"
-            title="Context"
-            description="Feature information"
-            active
-          />
+        <div className="workflow-card">
+          {workflowSteps.map((step, index) => (
+            <div className="workflow-step-wrapper" key={step.number}>
+              <div
+                className={`workflow-step ${
+                  index === 0 ? "workflow-active" : ""
+                }`}
+              >
+                <div className="workflow-number">
+                  {step.number}
+                </div>
 
-          <ProgressLine />
+                <div>
+                  <div className="workflow-title">
+                    {step.title}
+                  </div>
 
-          <ProgressStep
-            number="02"
-            title="References"
-            description="Supporting evidence"
-          />
+                  <div className="workflow-description">
+                    {step.description}
+                  </div>
+                </div>
+              </div>
 
-          <ProgressLine />
-
-          <ProgressStep
-            number="03"
-            title="Knowledge"
-            description="Product intelligence"
-          />
-
-          <ProgressLine />
-
-          <ProgressStep
-            number="04"
-            title="AI Team"
-            description="Choose reviewers"
-          />
-
-          <ProgressLine />
-
-          <ProgressStep
-            number="05"
-            title="Generate"
-            description="Build test suite"
-          />
+              {index < workflowSteps.length - 1 && (
+                <div className="workflow-line" />
+              )}
+            </div>
+          ))}
         </div>
 
         {/* =====================================================
@@ -297,144 +289,237 @@ export default function CreateTestSuitePage() {
         ===================================================== */}
 
         <Section
-          id="feature-context"
-          icon="🎯"
+          emoji="🎯"
           title="Feature Context"
-          description="Start with the feature you want to test."
+          subtitle="Start with the feature you want to test."
         >
-          <div className="form-grid">
-            <Field
-              label="Feature Name"
-              required
-              value={featureName}
-              onChange={setFeatureName}
-              placeholder="e.g. Save & Submit validation"
-            />
+          <div className="input-grid">
+            <Field label="Feature Name" required>
+              <input
+                className="qa-input"
+                value={featureName}
+                onChange={(event) =>
+                  setFeatureName(event.target.value)
+                }
+                placeholder="e.g. Save & Submit validation"
+              />
+            </Field>
 
-            <Field
-              label="Module"
-              value={moduleName}
-              onChange={setModuleName}
-              placeholder="e.g. My Skills & Competencies"
-            />
+            <Field label="Module">
+              <input
+                className="qa-input"
+                value={moduleName}
+                onChange={(event) =>
+                  setModuleName(event.target.value)
+                }
+                placeholder="e.g. My Skills & Competencies"
+              />
+            </Field>
           </div>
 
-          <div className="field">
-            <div className="field-label-row">
-              <label>
-                Feature / Requirement Context
-                <span className="required">*</span>
-              </label>
-
-              <span className="field-helper">
-                Describe what the feature does, what changed and
-                anything QA should know.
-              </span>
-            </div>
-
+          <Field
+            label="Feature / Requirement Context"
+            required
+            hint="Describe what the feature does, what changed and anything QA should know."
+          >
             <textarea
-              className="large-textarea"
+              className="qa-textarea"
               value={context}
-              onChange={(e) => setContext(e.target.value)}
+              onChange={(event) =>
+                setContext(event.target.value)
+              }
               placeholder={`Describe the feature here...
 
 Example:
 
 Users can save their information and submit it for approval.
-
 All mandatory fields must be completed before submission.
-
 If a mandatory field is incomplete in another tab, the user
-should be taken to that tab and the incomplete field should
-be highlighted.`}
+should be taken to that tab and the field should be highlighted.`}
             />
+          </Field>
 
-            <div className="context-footer">
-              <span>
-                💡 The more context you provide, the better AI
-                can identify hidden scenarios.
-              </span>
-
-              <button
-                className="analyze-button"
-                onClick={analyzeContext}
-              >
-                ✨ Analyze Context
-              </button>
+          <div className="context-actions">
+            <div className="context-tip">
+              💡 The more context you provide, the better AI can
+              identify hidden scenarios.
             </div>
+
+            <button
+              className="secondary-button"
+              onClick={analyzeContext}
+            >
+              ✨ Analyze Context
+            </button>
           </div>
         </Section>
+
+        {/* =====================================================
+            ANALYSIS
+        ===================================================== */}
+
+        {analyzed && (
+          <Section
+            emoji="🔎"
+            title="AI Understanding"
+            subtitle="AI has analyzed the information provided so far."
+          >
+            <div className="metrics-grid">
+              <Metric
+                value="4"
+                label="Workflow Paths"
+                emoji="🔀"
+              />
+
+              <Metric
+                value="7"
+                label="Business Rules"
+                emoji="📐"
+              />
+
+              <Metric
+                value="6"
+                label="Risk Areas"
+                emoji="⚠️"
+              />
+
+              <Metric
+                value="3"
+                label="Dependencies"
+                emoji="🔗"
+              />
+            </div>
+
+            <div className="analysis-grid">
+              <div className="analysis-panel">
+                <div className="panel-heading">
+                  <span>⚠️</span>
+                  <span>Potential Risk Areas</span>
+                </div>
+
+                <RiskItem text="Mandatory field validation" />
+                <RiskItem text="Cross-tab navigation" />
+                <RiskItem text="Unsaved data handling" />
+                <RiskItem text="Permission-based behaviour" />
+                <RiskItem text="API validation and error handling" />
+                <RiskItem text="Regression impact on existing flows" />
+              </div>
+
+              <div className="analysis-panel">
+                <div className="panel-heading">
+                  <span>🎯</span>
+                  <span>Expected Coverage</span>
+                </div>
+
+                <CoverageItem
+                  label="Positive"
+                  percentage="100%"
+                />
+
+                <CoverageItem
+                  label="Negative"
+                  percentage="92%"
+                />
+
+                <CoverageItem
+                  label="Edge Cases"
+                  percentage="88%"
+                />
+
+                <CoverageItem
+                  label="Regression"
+                  percentage="91%"
+                />
+
+                <CoverageItem
+                  label="Automation"
+                  percentage="84%"
+                />
+              </div>
+            </div>
+          </Section>
+        )}
 
         {/* =====================================================
             REFERENCE MATERIAL
         ===================================================== */}
 
         <Section
-          id="references"
-          icon="🔗"
+          emoji="📎"
           title="Reference Material"
-          description="Add any product evidence that can help AI understand the feature."
+          subtitle="Add any product evidence that can help AI understand the feature."
         >
           <div className="reference-grid">
             <ReferenceCard
-              icon="🔗"
+              emoji="🔗"
               title="Jira / PRD"
               description="Requirement, story, acceptance criteria or PRD"
               action="+ Add Jira / PRD"
             />
 
             <ReferenceCard
-              icon="📘"
+              emoji="📘"
               title="Confluence Doc"
               description="Feature documentation or related product knowledge"
               action="+ Add Confluence"
             />
 
             <ReferenceCard
-              icon="🖼️"
+              emoji="🖼️"
               title="UI Screenshots"
               description="Help AI understand the product visually"
               action="+ Add screenshots"
             />
 
             <ReferenceCard
-              icon="📋"
+              emoji="📋"
               title="Existing Test Cases"
               description="Reuse approved QA coverage and patterns"
               action="+ Add test cases"
             />
 
             <ReferenceCard
-              icon="📎"
+              emoji="📎"
               title="Others"
               description="Upload any other supporting document or file"
               action="+ Upload file"
             />
 
-            <ReferenceCard
-              icon="🎙️"
-              title="Transcript"
-              description="Paste meeting, discussion or requirement transcript"
-              action="+ Paste transcript"
+            <button
+              className="reference-card"
               onClick={() =>
                 document
-                  .getElementById("transcript")
+                  .getElementById("transcript-input")
                   ?.scrollIntoView({
                     behavior: "smooth",
                     block: "center",
                   })
               }
-            />
+            >
+              <div className="reference-icon">🎙️</div>
+
+              <div className="reference-title">
+                Transcript
+              </div>
+
+              <div className="reference-description">
+                Paste meeting, discussion or requirement transcript
+              </div>
+
+              <div className="reference-action">
+                + Paste transcript
+              </div>
+            </button>
           </div>
 
-          {/* TRANSCRIPT */}
+          {/* Transcript */}
 
           <div
-            className="transcript-panel"
-            id="transcript"
+            id="transcript-input"
+            className="transcript-box"
           >
             <div className="transcript-header">
-              <div className="transcript-heading">
+              <div className="transcript-title-group">
                 <div className="transcript-icon">
                   🎙️
                 </div>
@@ -443,58 +528,56 @@ be highlighted.`}
                   <h3>Paste Transcript</h3>
 
                   <p>
-                    Add conversations, grooming discussions, demos,
-                    requirement walkthroughs or meeting notes.
+                    Add conversations, grooming discussions,
+                    demos, requirement walkthroughs or meeting
+                    notes.
                   </p>
                 </div>
               </div>
 
-              <span className="optional-tag">
+              <span className="optional-badge">
                 Optional
               </span>
             </div>
 
-            <div className="transcript-content">
-              <textarea
-                className="transcript-textarea"
-                value={transcript}
-                onChange={(e) =>
-                  setTranscript(e.target.value)
-                }
-                placeholder={`Paste your transcript here...
+            <textarea
+              className="transcript-textarea"
+              value={transcript}
+              onChange={(event) =>
+                setTranscript(event.target.value)
+              }
+              placeholder={`Paste your transcript here...
 
 Example:
 
-"During the discussion we decided that users should only be
-able to submit the form when all mandatory fields are completed.
+"During the discussion we decided that users should only
+be able to submit the form when all mandatory fields are
+completed.
 
 If the user has an error in another tab, the application
 should take them to that tab and highlight the incomplete
 fields..."`}
-              />
-
-              <div className="ai-extract-card">
-                <div className="extract-title">
-                  AI will extract
-                </div>
-
-                <ExtractItem text="Requirements & decisions" />
-                <ExtractItem text="Assumptions & dependencies" />
-                <ExtractItem text="Edge cases & hidden scenarios" />
-                <ExtractItem text="Risks & failure conditions" />
-              </div>
-            </div>
+            />
 
             <div className="transcript-footer">
               <span>
-                🔒 AI will distinguish confirmed requirements
-                from assumptions.
+                💡 AI will extract requirements, decisions,
+                assumptions and hidden scenarios.
               </span>
 
               <span>
                 {transcript.length} characters
               </span>
             </div>
+          </div>
+
+          <div className="security-note">
+            <span>🔒</span>
+
+            <span>
+              AI will distinguish between confirmed requirements,
+              supporting information and assumptions.
+            </span>
           </div>
         </Section>
 
@@ -503,134 +586,48 @@ fields..."`}
         ===================================================== */}
 
         <Section
-          id="knowledge"
-          icon="🧠"
+          emoji="🧠"
           title="Product Knowledge"
-          description="Existing product intelligence AI can reuse while generating tests."
+          subtitle="AI can use existing product intelligence to improve coverage."
         >
           <div className="knowledge-grid">
             {knowledgeItems.map((item) => (
               <KnowledgeCard
                 key={item.title}
-                icon={item.emoji}
+                emoji={item.emoji}
                 title={item.title}
                 description={item.description}
               />
             ))}
           </div>
 
-          <div className="knowledge-summary">
-            <div className="knowledge-summary-left">
-              <span className="green-dot" />
+          <div className="knowledge-footer">
+            <div>
+              <span className="knowledge-status-dot" />
 
               <strong>
                 615 knowledge items available
               </strong>
 
               <span>
-                • 18 relevant to this feature
+                &nbsp; • &nbsp; 18 relevant to this feature
               </span>
             </div>
 
-            <button className="link-button">
+            <button className="text-button">
               View relevant knowledge →
             </button>
           </div>
         </Section>
 
         {/* =====================================================
-            AI UNDERSTANDING
-        ===================================================== */}
-
-        {analyzed && (
-          <Section
-            id="ai-understanding"
-            icon="🔎"
-            title="AI Understanding"
-            description="AI has analyzed the information provided so far."
-          >
-            <div className="metrics">
-              <Metric
-                icon="🔀"
-                value="4"
-                label="Workflow Paths"
-              />
-
-              <Metric
-                icon="📐"
-                value="7"
-                label="Business Rules"
-              />
-
-              <Metric
-                icon="⚠️"
-                value="6"
-                label="Risk Areas"
-              />
-
-              <Metric
-                icon="🔗"
-                value="3"
-                label="Dependencies"
-              />
-            </div>
-
-            <div className="understanding-grid">
-              <div className="understanding-panel">
-                <div className="panel-title">
-                  ⚠️ Potential Risk Areas
-                </div>
-
-                <Risk text="Mandatory field validation" />
-                <Risk text="Cross-screen navigation" />
-                <Risk text="Unsaved data handling" />
-                <Risk text="Permission-based behaviour" />
-                <Risk text="API validation and errors" />
-                <Risk text="Regression impact" />
-              </div>
-
-              <div className="understanding-panel">
-                <div className="panel-title">
-                  🎯 Expected Coverage
-                </div>
-
-                <Coverage
-                  label="Positive"
-                  value="100%"
-                  width="100%"
-                />
-
-                <Coverage
-                  label="Negative"
-                  value="92%"
-                  width="92%"
-                />
-
-                <Coverage
-                  label="Edge Cases"
-                  value="88%"
-                  width="88%"
-                />
-
-                <Coverage
-                  label="Regression"
-                  value="91%"
-                  width="91%"
-                />
-              </div>
-            </div>
-          </Section>
-        )}
-
-        {/* =====================================================
             AI TEAM
         ===================================================== */}
 
         <Section
-          id="ai-team"
-          icon="🤖"
+          emoji="🤖"
           title="Choose Your AI Team"
-          description="Select the perspectives you want involved in generating and reviewing the suite."
+          subtitle="Select the perspectives you want involved in generating and reviewing the suite."
         >
           <div className="agent-grid">
             {agents.map((agent) => {
@@ -644,17 +641,19 @@ fields..."`}
                   }`}
                   onClick={() => toggleAgent(agent.id)}
                 >
-                  <div className="agent-header">
-                    <div className="agent-icon">
+                  <div className="agent-top">
+                    <div className="agent-emoji">
                       {agent.emoji}
                     </div>
 
                     <div
-                      className={`checkbox ${
-                        selected ? "checked" : ""
+                      className={`agent-checkbox ${
+                        selected
+                          ? "agent-checkbox-selected"
+                          : ""
                       }`}
                     >
-                      {selected && "✓"}
+                      {selected ? "✓" : ""}
                     </div>
                   </div>
 
@@ -670,15 +669,19 @@ fields..."`}
             })}
           </div>
 
-          {/* STRATEGY */}
+          {/* Strategy */}
 
-          <div className="strategy-wrapper">
+          <div className="strategy-section">
             <div className="strategy-heading">
-              <h3>Generation Strategy</h3>
+              <div>
+                <div className="strategy-title">
+                  Generation Strategy
+                </div>
 
-              <p>
-                Decide how the selected agents should work.
-              </p>
+                <div className="strategy-description">
+                  Decide how the selected agents should work.
+                </div>
+              </div>
             </div>
 
             <div className="strategy-grid">
@@ -695,15 +698,17 @@ fields..."`}
                 </div>
 
                 <div>
-                  <h4>Single Agent</h4>
+                  <div className="strategy-card-title">
+                    Single Agent
+                  </div>
 
-                  <p>
+                  <div className="strategy-card-description">
                     One selected agent generates the initial
                     test suite.
-                  </p>
+                  </div>
                 </div>
 
-                <div className="radio">
+                <div className="strategy-radio">
                   {strategy === "single" ? "●" : "○"}
                 </div>
               </button>
@@ -721,15 +726,17 @@ fields..."`}
                 </div>
 
                 <div>
-                  <h4>Multi-Agent Review</h4>
+                  <div className="strategy-card-title">
+                    Multi-Agent Review
+                  </div>
 
-                  <p>
+                  <div className="strategy-card-description">
                     Agents collaborate, challenge coverage
                     and identify gaps.
-                  </p>
+                  </div>
                 </div>
 
-                <div className="radio">
+                <div className="strategy-radio">
                   {strategy === "multi" ? "●" : "○"}
                 </div>
               </button>
@@ -741,16 +748,14 @@ fields..."`}
             GENERATE
         ===================================================== */}
 
-        <div className="generate-panel">
-          <div className="generate-left">
+        <div className="generate-card">
+          <div className="generate-content">
             <div className="generate-icon">
               ✨
             </div>
 
             <div>
-              <h2>
-                Ready to build your test suite?
-              </h2>
+              <h2>Ready to build your test suite?</h2>
 
               <p>
                 AI will analyze your context, product knowledge
@@ -758,21 +763,21 @@ fields..."`}
                 initial test suite.
               </p>
 
-              <div className="generate-stats">
+              <div className="generate-meta">
                 <span>
-                  🤖 {selectedAgents.length} AI agents
+                  🤖 {selectedAgents.length} AI agents selected
                 </span>
 
                 <span>•</span>
 
                 <span>
-                  🧠 Product knowledge
+                  🧠 Product knowledge enabled
                 </span>
 
                 <span>•</span>
 
                 <span>
-                  📎 References enabled
+                  📎 Reference material enabled
                 </span>
               </div>
             </div>
@@ -780,14 +785,14 @@ fields..."`}
 
           <button
             className="generate-button"
-            onClick={generateTestSuite}
+            onClick={generateSuite}
           >
             Generate Test Suite
             <span>→</span>
           </button>
         </div>
 
-        <div className="bottom-note">
+        <div className="page-footer-note">
           🔍 After generation, AI reviewers will challenge the
           suite before the Final Reviewer produces the final
           QA-ready test cases.
@@ -798,26 +803,8 @@ fields..."`}
 }
 
 /* ============================================================
-   SIDEBAR
+   SIDEBAR ITEM
 ============================================================ */
-
-function SidebarGroup({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="sidebar-group">
-      <div className="sidebar-group-title">
-        {title}
-      </div>
-
-      {children}
-    </div>
-  );
-}
 
 function SidebarItem({
   emoji,
@@ -834,15 +821,13 @@ function SidebarItem({
         active ? "sidebar-item-active" : ""
       }`}
     >
-      <span className="sidebar-emoji">
+      <span className="sidebar-item-icon">
         {emoji}
       </span>
 
       <span>{label}</span>
 
-      {active && (
-        <span className="active-indicator" />
-      )}
+      {active && <span className="sidebar-active-dot" />}
     </button>
   );
 }
@@ -852,36 +837,32 @@ function SidebarItem({
 ============================================================ */
 
 function Section({
-  id,
-  icon,
+  emoji,
   title,
-  description,
+  subtitle,
   children,
 }: {
-  id?: string;
-  icon: string;
+  emoji: string;
   title: string;
-  description: string;
+  subtitle: string;
   children: ReactNode;
 }) {
   return (
-    <section
-      className="content-section"
-      id={id}
-    >
-      <div className="section-top">
-        <div className="section-icon">
-          {icon}
-        </div>
+    <section className="qa-section">
+      <div className="section-header">
+        <div className="section-heading">
+          <div className="section-emoji">
+            {emoji}
+          </div>
 
-        <div>
-          <h2>{title}</h2>
-
-          <p>{description}</p>
+          <div>
+            <h2>{title}</h2>
+            <p>{subtitle}</p>
+          </div>
         </div>
       </div>
 
-      <div className="section-content">
+      <div className="section-body">
         {children}
       </div>
     </section>
@@ -894,35 +875,34 @@ function Section({
 
 function Field({
   label,
-  required,
-  value,
-  onChange,
-  placeholder,
+  required = false,
+  hint,
+  children,
 }: {
   label: string;
   required?: boolean;
-  value: string;
-  onChange: (value: string) => void;
-  placeholder: string;
+  hint?: string;
+  children: ReactNode;
 }) {
   return (
     <div className="field">
-      <label>
-        {label}
+      <div className="field-header">
+        <label>
+          {label}
 
-        {required && (
-          <span className="required">*</span>
+          {required && (
+            <span className="required">*</span>
+          )}
+        </label>
+
+        {hint && (
+          <span className="field-hint">
+            {hint}
+          </span>
         )}
-      </label>
+      </div>
 
-      <input
-        className="text-input"
-        value={value}
-        onChange={(e) =>
-          onChange(e.target.value)
-        }
-        placeholder={placeholder}
-      />
+      {children}
     </div>
   );
 }
@@ -932,25 +912,20 @@ function Field({
 ============================================================ */
 
 function ReferenceCard({
-  icon,
+  emoji,
   title,
   description,
   action,
-  onClick,
 }: {
-  icon: string;
+  emoji: string;
   title: string;
   description: string;
   action: string;
-  onClick?: () => void;
 }) {
   return (
-    <button
-      className="reference-card"
-      onClick={onClick}
-    >
+    <button className="reference-card">
       <div className="reference-icon">
-        {icon}
+        {emoji}
       </div>
 
       <div className="reference-title">
@@ -969,96 +944,37 @@ function ReferenceCard({
 }
 
 /* ============================================================
-   KNOWLEDGE
+   KNOWLEDGE CARD
 ============================================================ */
 
 function KnowledgeCard({
-  icon,
+  emoji,
   title,
   description,
 }: {
-  icon: string;
+  emoji: string;
   title: string;
   description: string;
 }) {
   return (
     <div className="knowledge-card">
       <div className="knowledge-icon">
-        {icon}
+        {emoji}
       </div>
 
-      <div className="knowledge-content">
-        <div className="knowledge-title">
+      <div className="knowledge-card-content">
+        <div className="knowledge-card-title">
           {title}
         </div>
 
-        <div className="knowledge-description">
+        <div className="knowledge-card-description">
           {description}
         </div>
       </div>
 
-      <span className="knowledge-arrow">
+      <div className="knowledge-arrow">
         →
-      </span>
-    </div>
-  );
-}
-
-/* ============================================================
-   PROGRESS
-============================================================ */
-
-function ProgressStep({
-  number,
-  title,
-  description,
-  active = false,
-}: {
-  number: string;
-  title: string;
-  description: string;
-  active?: boolean;
-}) {
-  return (
-    <div
-      className={`progress-step ${
-        active ? "progress-active" : ""
-      }`}
-    >
-      <div className="progress-number">
-        {number}
       </div>
-
-      <div>
-        <div className="progress-title">
-          {title}
-        </div>
-
-        <div className="progress-description">
-          {description}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ProgressLine() {
-  return <div className="progress-line" />;
-}
-
-/* ============================================================
-   AI EXTRACTION
-============================================================ */
-
-function ExtractItem({
-  text,
-}: {
-  text: string;
-}) {
-  return (
-    <div className="extract-item">
-      <span>✓</span>
-      {text}
     </div>
   );
 }
@@ -1068,18 +984,18 @@ function ExtractItem({
 ============================================================ */
 
 function Metric({
-  icon,
+  emoji,
   value,
   label,
 }: {
-  icon: string;
+  emoji: string;
   value: string;
   label: string;
 }) {
   return (
-    <div className="metric">
+    <div className="metric-card">
       <div className="metric-icon">
-        {icon}
+        {emoji}
       </div>
 
       <div className="metric-value">
@@ -1094,46 +1010,46 @@ function Metric({
 }
 
 /* ============================================================
-   RISK
+   RISK ITEM
 ============================================================ */
 
-function Risk({
+function RiskItem({
   text,
 }: {
   text: string;
 }) {
   return (
-    <div className="risk">
-      <span />
-      {text}
+    <div className="risk-item">
+      <span className="risk-dot" />
+      <span>{text}</span>
     </div>
   );
 }
 
 /* ============================================================
-   COVERAGE
+   COVERAGE ITEM
 ============================================================ */
 
-function Coverage({
+function CoverageItem({
   label,
-  value,
-  width,
+  percentage,
 }: {
   label: string;
-  value: string;
-  width: string;
+  percentage: string;
 }) {
   return (
-    <div className="coverage">
+    <div className="coverage-item">
       <div className="coverage-header">
         <span>{label}</span>
-        <strong>{value}</strong>
+        <strong>{percentage}</strong>
       </div>
 
       <div className="coverage-track">
         <div
           className="coverage-fill"
-          style={{ width }}
+          style={{
+            width: percentage,
+          }}
         />
       </div>
     </div>
